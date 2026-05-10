@@ -154,12 +154,12 @@ job-tracker/                      ← monorepo raíz (pnpm workspaces)
 ### Fase 1 — Fundación (monorepo + tipos)
 - [x] Configurar pnpm workspaces
 - [x] Crear `packages/types/src/index.ts` — tipos compartidos (Application, Interview, Contact)
-- [ ] Configurar variables de entorno `apps/api/.env` y `apps/web/.env.local`
+- [x] Configurar variables de entorno `apps/api/.env` y `apps/web/.env.local`
 
 ### Fase 2 — Base de datos (Prisma + Supabase)
-- [ ] Escribir `apps/api/prisma/schema.prisma` — modelos Application, Interview, Contact
-- [ ] Correr `prisma migrate dev` — crear tablas en Supabase
-- [ ] Crear `apps/api/src/lib/prisma.ts` — cliente Prisma singleton
+- [x] Escribir `apps/api/prisma/schema.prisma` — modelos Application, Interview, Contact
+- [x] Correr `prisma migrate dev` — crear tablas en Supabase
+- [x] Crear `apps/api/src/lib/prisma.ts` — cliente Prisma singleton
 
 ### Fase 3 — Backend Express
 - [ ] Crear `apps/api/src/index.ts` — servidor Express con cors y dotenv
@@ -193,6 +193,12 @@ job-tracker/                      ← monorepo raíz (pnpm workspaces)
 - [ ] Deploy `apps/api` en Render
 - [ ] Configurar variables de entorno en ambas plataformas
 - [ ] Smoke test en producción
+
+### Fase 8 — Docker
+- [ ] `Dockerfile` para `apps/api`
+- [ ] `Dockerfile` para `apps/web`
+- [ ] `docker-compose.yml` en la raíz para correr todo junto en local
+- [ ] Documentar cómo levantar el proyecto con Docker
 
 ---
 

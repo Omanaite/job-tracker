@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Application {
+  id         String            @id @default(uuid())
+  user_id    String
+  company    String
+  position   String
+  status     ApplicationStatus @default(applied)
+  url        String?
+  salary     Int?
+  notes      String?
+  created_at DateTime          @default(now())
+  interviews Interview[]
+  contacts   Contact[]
+}
+
+model Interview {
+  id             String        @id @default(uuid())
+  application_id String
+  application    Application   @relation(fields: [application_id], references: [id], onDelete: Cascade)
+  type           InterviewType
+  scheduled_at   DateTime
+  notes          String?
+  created_at     DateTime      @default(now())
+}
+
+model Contact {
+  id             String      @id @default(uuid())
+  application_id String
+  application    Application @relation(fields: [application_id], references: [id], onDelete: Cascade)
+  name           String
+  role           String?
+  email          String?
+  linkedin       String?
+  created_at     DateTime    @default(now())
+}
+
+enum ApplicationStatus {
+  applied
+  interviewing
+  offer
+  rejected
+}
+
+enum InterviewType {
+  phone
+  technical
+  hr
+  final
+}
