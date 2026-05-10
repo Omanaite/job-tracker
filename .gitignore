@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# env files
+.env
+.env.local
+.env.production
+.env*.local
+
+# build outputs
+dist/
+.next/
+out/
+
+# prisma
+apps/api/prisma/migrations/
+
+# misc
+.DS_Store
+*.pem
+*.log
+*.tsbuildinfo
+
+# vercel
+.vercel
