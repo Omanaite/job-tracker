@@ -188,9 +188,10 @@ job-tracker/                      ← monorepo raíz (pnpm workspaces)
 - [ ] Página `/applications` — lista con filtros por status
 - [ ] Página `/applications/[id]` — detalle: editar, entrevistas y contactos
 
-### Fase 7 — Deploy
-- [ ] Deploy `apps/web` en Vercel
-- [ ] Deploy `apps/api` en Render
+### Fase 7 — CI/CD & Deploy
+- [ ] Crear `.github/workflows/ci.yml` — TypeScript check en cada push
+- [ ] Deploy `apps/web` en Vercel (CD automático desde GitHub)
+- [ ] Deploy `apps/api` en Render (CD automático desde GitHub)
 - [ ] Configurar variables de entorno en ambas plataformas
 - [ ] Smoke test en producción
 
